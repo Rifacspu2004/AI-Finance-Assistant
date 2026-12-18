@@ -176,6 +176,19 @@
 			"command": "Stop-Process -Id 2772; if ($?) { Remove-Item -LiteralPath 'C:\\Users\\FAZIL RIFATH\\professional-landing-page\\.next' -Recurse -Force }",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Verify clean upgrade state",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"--no-pager",
+				"status",
+				"--short"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }

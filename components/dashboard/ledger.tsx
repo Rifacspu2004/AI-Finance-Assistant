@@ -12,7 +12,7 @@ import { getUserProfile } from "@/lib/user-profile"
 const filters = ["All", "Costs", "Wants", "Savings", "Income", "Pending"] as const
 
 const categoryTone: Record<string, string> = {
-  Income: "var(--chart-3)",
+  Income: "#10b981",
   Costs: "var(--chart-1)",
   Wants: "var(--chart-4)",
   Savings: "var(--chart-2)",
@@ -181,11 +181,11 @@ export function Ledger() {
                 <div
                   className={cn(
                     "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-                    isIn ? "bg-chart-3/15" : isPending ? "bg-accent/20" : "bg-secondary",
+                    isIn ? "bg-emerald-500/15" : isPending ? "bg-accent/20" : "bg-secondary",
                   )}
                 >
                   {isIn ? (
-                    <ArrowDownLeft className="h-5 w-5 text-chart-3" aria-hidden="true" />
+                    <ArrowDownLeft className="h-5 w-5 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                   ) : (
                     <ArrowUpRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                   )}
@@ -221,7 +221,7 @@ export function Ledger() {
                         type="button"
                         disabled={responding[tx.id!]}
                         onClick={() => handlePayClick(tx)}
-                        className="flex items-center gap-1 rounded-lg bg-chart-3/15 px-3 py-1 text-xs font-semibold text-chart-3 transition hover:bg-chart-3/25 disabled:opacity-50"
+                        className="flex items-center gap-1 rounded-lg bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 transition hover:bg-emerald-500/25 disabled:opacity-50"
                       >
                         <Check className="h-3 w-3" />
                         Pay
@@ -247,15 +247,15 @@ export function Ledger() {
                 <div className="text-right">
                   <p
                     className={cn(
-                      "text-sm font-semibold tabular-nums",
-                      isIn ? "text-chart-3" : "text-card-foreground",
+                      "text-sm font-bold tabular-nums",
+                      isIn ? "text-emerald-500 dark:text-emerald-400" : "text-card-foreground",
                     )}
                   >
                     {isIn ? "+" : isPending ? "" : "−"}
                     {formatCurrency(tx.amount)}
                   </p>
                   <span
-                    className="text-xs font-medium"
+                    className="text-xs font-semibold"
                     style={{ color: categoryTone[tx.category] ?? "var(--muted-foreground)" }}
                   >
                     {tx.category}
